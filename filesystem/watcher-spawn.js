@@ -6,7 +6,7 @@ if (!filename) {
 throw Error('A file to watch must be specified!');
 }
 fs.watch(filename, () => {
-const ls = spawn('ls', ['-l', '-h', filename]);
+const ls = spawn('cmd', ['/c', 'dir', filename]);
 ls.stdout.pipe(process.stdout);
 });
 console.log(`Now watching ${filename} for changes...`);
